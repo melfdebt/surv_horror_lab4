@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://djwoy5hayu88q"]
+
+[ext_resource type="Script" uid="uid://u80qlcgj0rcl" path="res://scripts/objects/LockedDiary.cs" id="1_5pl3s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i75m2"]
+albedo_color = Color(0.81171983, 0.56780547, 0.24171528, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rub7e"]
+material = SubResource("StandardMaterial3D_i75m2")
+size = Vector3(0.25, 0.05, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntbkr"]
+size = Vector3(0.25, 0.05, 0.18)
+
+[node name="LockedDiary" type="Area3D" unique_id=1103087891]
+script = ExtResource("1_5pl3s")
+DiaryContent = "дорогой дневник мне не описать ту боль и унижение которые я испытал сегодня моя жизнь поломана навсегда..."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=622506321]
+mesh = SubResource("BoxMesh_rub7e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2047664924]
+shape = SubResource("BoxShape3D_ntbkr")

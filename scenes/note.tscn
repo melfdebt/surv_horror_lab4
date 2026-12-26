@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://3py41yo5r2kj"]
+
+[ext_resource type="Script" uid="uid://bhuopydkglwot" path="res://scripts/objects/Note.cs" id="1_t3yvt"]
+[ext_resource type="Texture2D" uid="uid://brbghjna1d7s7" path="res://resources/note/Note_0.png" id="2_1bnk6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rub7e"]
+size = Vector3(0.3, 0.005, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yxmve"]
+albedo_texture = ExtResource("2_1bnk6")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntbkr"]
+material = SubResource("StandardMaterial3D_yxmve")
+size = Vector3(0.3, 0.005, 0.5)
+
+[node name="Note" type="Area3D" unique_id=1048833160]
+script = ExtResource("1_t3yvt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1975470307]
+shape = SubResource("BoxShape3D_rub7e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1985882554]
+mesh = SubResource("BoxMesh_ntbkr")

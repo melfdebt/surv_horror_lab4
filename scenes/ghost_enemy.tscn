@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://fyudsf8qcij4"]
+
+[ext_resource type="Script" uid="uid://o44unxo2wjn6" path="res://scripts/GhostEnemy.cs" id="1_pmqip"]
+[ext_resource type="Script" uid="uid://ckyvu1d7vuhug" path="res://scripts/components/MoveComponent.cs" id="1_wid8s"]
+[ext_resource type="Script" uid="uid://ow6ilpaomdgl" path="res://scripts/components/VisibilityComponent.cs" id="2_pmqip"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rub7e"]
+transparency = 1
+no_depth_test = true
+albedo_color = Color(0.13725491, 0.78431374, 0.8039216, 0.21960784)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ntbkr"]
+material = SubResource("StandardMaterial3D_rub7e")
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ntbkr"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ntbkr"]
+radius = 0.8
+
+[node name="GhostEnemy" type="CharacterBody3D" unique_id=988037437]
+collision_mask = 0
+script = ExtResource("1_pmqip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1203593244]
+mesh = SubResource("SphereMesh_ntbkr")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=335354265]
+script = ExtResource("1_wid8s")
+metadata/_custom_type_script = "uid://ckyvu1d7vuhug"
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1733587360]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=685776674]
+shape = SubResource("CapsuleShape3D_ntbkr")
+
+[node name="SightRay" type="RayCast3D" parent="." unique_id=1482206884]
+target_position = Vector3(0, 0, -10)
+
+[node name="VisibilityComponent" type="Node" parent="." unique_id=2113797422]
+script = ExtResource("2_pmqip")
+metadata/_custom_type_script = "uid://ow6ilpaomdgl"
+
+[node name="ContactArea" type="Area3D" parent="." unique_id=726974476]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactArea" unique_id=2104429065]
+shape = SubResource("SphereShape3D_ntbkr")

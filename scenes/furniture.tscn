@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://j6rjbh68rupx"]
+
+[ext_resource type="Script" uid="uid://bhamlhh6cvlc7" path="res://scripts/objects/Furniture.cs" id="1_uouto"]
+[ext_resource type="Texture2D" uid="uid://byu88ld8kj4x5" path="res://resources/apartment_baked/apartment__baked_6.png" id="2_uj4jp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yk2u2"]
+albedo_texture = ExtResource("2_uj4jp")
+
+[sub_resource type="BoxMesh" id="BoxMesh_uj4jp"]
+material = SubResource("StandardMaterial3D_yk2u2")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yxmve"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="Furniture" type="StaticBody3D" unique_id=1944292910]
+script = ExtResource("1_uouto")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695203337]
+mesh = SubResource("BoxMesh_uj4jp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=637364445]
+shape = SubResource("BoxShape3D_yxmve")

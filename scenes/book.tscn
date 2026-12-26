@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://btn350dcbvidj"]
+
+[ext_resource type="Script" uid="uid://d3o28pr6rt0pj" path="res://scripts/objects/Book.cs" id="1_ble1a"]
+[ext_resource type="Texture2D" uid="uid://dkopk2gp030es" path="res://resources/old_shelves/old_shelves_tv_stand_and_closets_2.png" id="2_3wpgy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rub7e"]
+size = Vector3(0.25, 0.05, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43c4j"]
+albedo_texture = ExtResource("2_3wpgy")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntbkr"]
+material = SubResource("StandardMaterial3D_43c4j")
+size = Vector3(0.25, 0.05, 0.18)
+
+[node name="Book" type="Area3D" unique_id=1833982960]
+script = ExtResource("1_ble1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=596457791]
+shape = SubResource("BoxShape3D_rub7e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=596092887]
+mesh = SubResource("BoxMesh_ntbkr")
